@@ -1,0 +1,203 @@
+--------------------------------------------------------------------------
+# Arcade 3°I · scripts del equipo
+# Autor: diego · Equipo: 1 · Grupo: 3°I
+# Generado el 03/12/2026
+# Cada sección es un script independiente.
+# Necesitan la ZONA COMÚN del juego: jugador, marcador y registrar().
+
+# ========== J1 · Adivina el número ==========
+# --- Librerías que necesita este script ---
+# random: viene incluida con Python. La usamos para que la computadora elija
+#         un número secreto distinto en cada partida (random.randint).
+import random
+
+print()
+print("--- ADIVINA EL NÚMERO ---")
+print("Pensé un número del 1 al 20. Tienes 5 intentos.")
+
+secreto = random.randint(1, 20)
+intentos = 5
+puntos = 0
+
+while intentos > 0:
+    numero = int(input("Tu número: "))
+
+    if numero == secreto:
+        puntos = intentos
+        print("¡Le atinaste!")
+        break
+    elif numero < secreto:
+        print("Mi número es MAYOR.")
+    else:
+        print("Mi número es MENOR.")
+
+    intentos = intentos - 1
+    print("Te quedan", intentos, "intentos.")
+
+if puntos == 0:
+    print("Se acabaron los intentos. Mi número era", secreto)
+
+registrar("Adivina el número", puntos)
+
+print("¡Gracias por jugar,", jugador["nombre"], "!")
+
+
+# ========== J2 · Piedra, papel o tijera ==========
+# --- Librerías que necesita este script ---
+# random: viene incluida con Python. La usamos para que la computadora elija
+#         piedra, papel o tijera al azar (random.choice).
+import random
+
+print()
+print("--- PIEDRA, PAPEL O TIJERA ---")
+
+opciones = ["piedra", "papel", "tijera"]
+gana_a = {"piedra": "tijera", "papel": "piedra", "tijera": "papel"}
+puntos = 0
+
+tuya = input("Elige piedra, papel o tijera: ").lower()
+
+if tuya not in opciones:
+    print("Esa opción no existe. Perdiste el turno.")
+else:
+    mia = random.choice(opciones)
+    print("Yo elegí:", mia)
+
+    if tuya == mia:
+        print("Empate.")
+        puntos = 1
+    elif gana_a[tuya] == mia:
+        print("¡Ganaste!")
+        puntos = 3
+        print("¡Felicidades! Ganaste esta ronda.")
+    else:
+        print("Gané yo.")
+        puntos = 0
+
+registrar("Piedra, papel o tijera", puntos)
+
+
+# ========== J3 · Duelo de dados ==========
+# --- Librerías que necesita este script ---
+# random: viene incluida con Python. La usamos para lanzar los dados
+#         (random.randint devuelve un número del 1 al 6).
+import random
+
+print()
+print("--- DUELO DE DADOS ---")
+print("Lanzamos tres rondas. Gana quien saque más puntos.")
+
+mis_puntos = 0
+tus_puntos = 0
+
+for ronda in range(1, 4):
+    input("Enter para lanzar la ronda " + str(ronda) + "... ")
+    tu_dado = random.randint(1, 6)
+    mi_dado = random.randint(1, 6)
+    print("Tú sacaste", tu_dado, "y yo saqué", mi_dado)
+
+    if tu_dado > mi_dado:
+        tus_puntos = tus_puntos + 1
+        print("Ganas la ronda.")
+    elif mi_dado > tu_dado:
+        mis_puntos = mis_puntos + 1
+        print("Gano la ronda.")
+    else:
+        print("Ronda empatada.")
+
+print("Marcador final:", tus_puntos, "-", mis_puntos)
+
+if tus_puntos > mis_puntos:
+    puntos = 4
+elif tus_puntos == mis_puntos:
+    puntos = 2
+else:
+    puntos = 0
+
+if jugador["monedas"] > 20:
+    puntos = puntos * 2
+registrar("Duelo de dados", puntos)
+
+
+# ========== J4 · Trivia ágil ==========
+# --- Librerías que necesita este script ---
+# Ninguna. Este juego solo usa cosas que Python ya trae de fábrica:
+# listas, el ciclo for, condicionales y las funciones print, input, len y round.
+# Por eso aquí no hay ninguna línea import.
+
+print()
+print("--- TRIVIA ÁGIL ---")
+
+# Cada pregunta es: [pregunta, opción 1, opción 2, opción 3, número correcto]
+preguntas = [
+    ["¿Quién decide el orden del Product Backlog?",
+     "El Product Owner", "El Scrum Master", "El equipo de desarrollo", 1],
+    ["¿Qué significa el límite WIP de un tablero Kanban?",
+     "Cuántas tarjetas caben en el tablero",
+     "Cuántas tarjetas pueden estar en proceso a la vez",
+     "Cuántos días dura el sprint", 2],
+    ["¿Qué es la Definición de Terminado?",
+     "La fecha de entrega del proyecto",
+     "La lista de lo que falta por hacer",
+     "Las condiciones que debe cumplir algo para considerarse listo", 3],
+]
+
+aciertos = 0
+
+for p in preguntas:
+    print()
+    print(p[0])
+    print("  1)", p[1])
+    print("  2)", p[2])
+    print("  3)", p[3])
+    respuesta = int(input("Tu respuesta (1, 2 o 3): "))
+
+    if respuesta == p[4]:
+        print("Correcto.")
+        aciertos = aciertos + 1
+    else:
+        print("No. La correcta era la", p[4])
+
+print()
+print("Tuviste", aciertos, "de", len(preguntas), "aciertos.")
+
+fallos = len(preguntas) - aciertos
+porcentaje = round(aciertos / len(preguntas) * 100, 2)
+
+print("Fallos:", fallos)
+print("Porcentaje de acierto:", format(porcentaje, ".2f"), "%")
+
+registrar("Trivia ágil", aciertos * 2)
+
+
+# ========== J5 · Marcador y perfil ==========
+# --- Librerías que necesita este script ---
+# Ninguna. Solo recorre la lista marcador, que la CELDA 0 ya tiene preparada,
+# y usa el ciclo for, condicionales y las funciones print y len.
+# Por eso aquí no hay ninguna línea import.
+
+print()
+print("--- MARCADOR ---")
+
+if len(marcador) == 0:
+    print("Todavía no juegas ninguna partida.")
+else:
+    total = 0
+    for fila in marcador:
+        print(" ", fila[0], "->", fila[1], "puntos")
+        total = total + fila[1]
+
+    print("Partidas jugadas:", len(marcador))
+    print("Puntos ganados:", total)
+    print("Monedas de", jugador["nombre"] + ":", jugador["monedas"])
+
+    mejor = marcador[0]
+
+    for fila in marcador:
+        if fila[1] > mejor[1]:
+            mejor = fila
+
+    print("Récord:", mejor[0], "con", mejor[1], "puntos.")
+
+--------------------------------------------------------------------------
+/content/drive/MyDrive/Arcade_3I_Duelo/arcade_diego.py
